@@ -1,0 +1,206 @@
+:root {
+  color-scheme: dark;
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  background: #0b0e13;
+  color: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1a2233, #0b0e13 60%);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 1px solid #1f2937;
+  background: rgba(10, 14, 20, 0.9);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #9ca3af;
+}
+
+.controls button {
+  border: none;
+  background: #3b82f6;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-left: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.controls button:last-child {
+  background: #10b981;
+}
+
+.controls button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  padding: 24px 32px 40px;
+}
+
+.chat-panel,
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chat-panel h2,
+.dashboard h2 {
+  margin: 0 0 12px;
+}
+
+.chat-log {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  padding: 16px;
+  border-radius: 12px;
+  min-height: 280px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.chat-entry {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.chat-entry strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #93c5fd;
+}
+
+.choice-panel {
+  background: #111827;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+}
+
+.choices {
+  display: grid;
+  gap: 12px;
+}
+
+.choice-card {
+  border: 1px solid #1f2937;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border 0.2s ease, transform 0.2s ease;
+}
+
+.choice-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #1f2937;
+  padding: 16px 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  color: #cbd5f5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  background: #1f2937;
+  border-radius: 999px;
+  overflow: hidden;
+  height: 10px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  width: 50%;
+  transition: width 0.3s ease;
+}
+
+.bar.danger .bar-fill {
+  background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+.mini {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.match {
+  display: grid;
+  gap: 8px;
+  color: #cbd5f5;
+}
+
+.match-score {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-top: 8px;
+}
+
+.career-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  color: #cbd5f5;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
