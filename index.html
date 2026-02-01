@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Player Roguelike Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Football Player Roguelike Prototype</h1>
+        <p>선수 커리어 로그라이크 시뮬레이션 MVP</p>
+      </div>
+      <div class="controls">
+        <button id="new-run">새 커리어 시작</button>
+        <button id="next-week">다음 주 진행</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-panel">
+        <h2>챗봇 해설</h2>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div class="choice-panel">
+          <h3>이번 주 선택지</h3>
+          <div id="choices" class="choices"></div>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div class="card">
+          <h2>선수 프로필</h2>
+          <div class="profile">
+            <div>
+              <p><strong>이름</strong> <span id="player-name"></span></p>
+              <p><strong>포지션</strong> <span id="player-position"></span></p>
+              <p><strong>클럽</strong> <span id="player-club"></span></p>
+            </div>
+            <div>
+              <p><strong>나이</strong> <span id="player-age"></span></p>
+              <p><strong>평판</strong> <span id="player-reputation"></span></p>
+              <p><strong>시장가치</strong> €<span id="player-value"></span>M</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h2>핵심 스탯</h2>
+            <div class="stat">
+              <span>기술</span>
+              <div class="bar"><div id="stat-tech" class="bar-fill"></div></div>
+            </div>
+            <div class="stat">
+              <span>피지컬</span>
+              <div class="bar"><div id="stat-phys" class="bar-fill"></div></div>
+            </div>
+            <div class="stat">
+              <span>멘탈</span>
+              <div class="bar"><div id="stat-mental" class="bar-fill"></div></div>
+            </div>
+            <div class="stat">
+              <span>폼</span>
+              <div class="bar"><div id="stat-form" class="bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>컨디션 & 위험</h2>
+            <div class="stat">
+              <span>컨디션</span>
+              <div class="bar"><div id="stat-condition" class="bar-fill"></div></div>
+            </div>
+            <div class="stat">
+              <span>부상 위험</span>
+              <div class="bar danger"><div id="stat-injury" class="bar-fill"></div></div>
+            </div>
+            <div class="mini">
+              <p><strong>훈련 강도</strong> <span id="training-load"></span></p>
+              <p><strong>현재 주</strong> <span id="current-week"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>경기 요약</h2>
+          <div class="match">
+            <p><strong>다음 상대</strong> <span id="match-opponent"></span></p>
+            <p><strong>예상 포지션</strong> <span id="match-role"></span></p>
+            <p><strong>경기 영향도</strong> <span id="match-impact"></span></p>
+            <div class="match-score">
+              <span id="match-score"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>커리어 로그</h2>
+          <ul id="career-log" class="career-log"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
